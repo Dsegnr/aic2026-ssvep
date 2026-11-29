@@ -1,2 +1,30 @@
-# aic2026-ssvep
-AIC 2026 SSVEP EEG decoder: frozen V448 inference and model parameters; Provincial Third Prize
+# AIC 2026 · SSVEP 脑电信号特征提取与识别
+
+2026年第八届全球校园人工智能算法精英大赛脑电赛项作品。王佳豪担任队长，团队成员王佳豪、张文博、姚昂然，指导教师吕鹏涛。
+
+**省赛三等奖，未晋级国赛；2026年11月29日结项。** 赛方邮件反馈正式比赛算法准确率为 **90.97%**；这一数字不是本仓库取得正式真值后的独立复算。初始省二公示后调整为省三，项目现已停止备赛和申诉。
+
+## 实现
+
+正式使用冻结的 **V448** 推理链，结合谐波与相位特征、CCA/滤波器组、参考模板证据、三份冻结主模型和小型残差修正。提供原始输入校验、分阶段推理、CSV输出及原始Excel模板写回。此竞赛项目与独立的DEAP/SEED跨被试情绪识别研究分开。
+
+## 运行
+
+```bash
+python -m pip install -r requirements.txt
+python run.py --help
+python run.py --input /path/to/authorized/bcicom_data_003.pkl --out /path/to/new-output
+python write_result_workbook.py --help
+```
+
+需要自行取得合法授权的正式输入；默认CPU，可加 `--device cuda`。输入须符合原比赛12被试、每人48条query等约束，不是任意EEG数据的通用分类接口。新输出目录不得已有结果。
+
+原比赛允许的带标签sample与query完全相同波形匹配逻辑保留；正式003中48条匹配与模型结果一致，修改0条。该逻辑依赖输入附带的合法参考标签，不读取未知正式答案，也不能据此声称严格新被试LOSO成绩。LOSO、同被试校准、官方示例和正式比赛分数不可混报。
+
+## 公开范围与验证
+
+包含正式提交的Python代码、冻结参数及配置、哈希清单；不分发比赛数据、答案、个性化结果模板、联系方式、评审邮件和申诉材料。报告原件及全部研究资产私下保留。原提交使用说明见 [SUBMISSION.md](SUBMISSION.md)。
+
+公开时核验提交代码/参数哈希与文件依赖，检查Python语法及两个CLI帮助入口；这些检查不等同于在无数据条件下复现90.97%。没有重新训练模型，也没有恢复已结束的实验。
+
+算法基础：CCA/滤波器组、谐波分析和残差建模；依赖NumPy、SciPy、PyTorch、openpyxl。仓库仅作作品公开存档，赛事资料及外部数据的权利仍归其权利人。

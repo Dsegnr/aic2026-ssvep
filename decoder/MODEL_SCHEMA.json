@@ -1,0 +1,167 @@
+{
+  "status": "FROZEN_V37_PUBLIC_PREDICTION_SCHEMA",
+  "subjects": [
+    "S51",
+    "S52",
+    "S53",
+    "S54",
+    "S55",
+    "S56",
+    "S57",
+    "S58",
+    "S59",
+    "S60"
+  ],
+  "windows": [
+    [
+      100,
+      0
+    ],
+    [
+      200,
+      0
+    ],
+    [
+      300,
+      0
+    ],
+    [
+      400,
+      0
+    ],
+    [
+      500,
+      0
+    ],
+    [
+      625,
+      0
+    ]
+  ],
+  "channels": [
+    "CP3",
+    "CPz",
+    "CP4",
+    "PO3",
+    "POz",
+    "PO4"
+  ],
+  "model_config": {
+    "family": "mlp",
+    "feature": "mag",
+    "width": 64,
+    "norm": "channel",
+    "depth": 2,
+    "dropout": 0,
+    "center_output": true,
+    "floor": 0.0
+  },
+  "parent_config": {
+    "family": "mlp",
+    "feature": "mag",
+    "width": 64,
+    "lr": 0.001,
+    "norm": "channel",
+    "augmentation": "none",
+    "depth": 2,
+    "dropout": 0,
+    "center_output": true,
+    "floor": 0.0,
+    "optimizer": "AdamW",
+    "weight_decay": 0.0001,
+    "batch": 48,
+    "stages": [
+      2000,
+      6000,
+      12000
+    ],
+    "gradient_clip": 1.0,
+    "temperature_range": [
+      1,
+      100
+    ],
+    "kind": "mlp:mag",
+    "id": "2b138e9147c9",
+    "estimated_seconds_per_step": 0.025054839527916418
+  },
+  "old_training_subjects": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S12",
+    "S13",
+    "S14",
+    "S15",
+    "S16",
+    "S17",
+    "S18",
+    "S19",
+    "S20",
+    "S21",
+    "S22",
+    "S23",
+    "S24",
+    "S25",
+    "S26"
+  ],
+  "new_training_keys": [
+    "Benchmark/S1",
+    "Benchmark/S2",
+    "Benchmark/S3",
+    "Benchmark/S4",
+    "Benchmark/S5",
+    "Benchmark/S6",
+    "Benchmark/S8",
+    "Benchmark/S9",
+    "Benchmark/S10",
+    "Benchmark/S11",
+    "Benchmark/S12",
+    "Benchmark/S13",
+    "Benchmark/S14",
+    "Benchmark/S15",
+    "Benchmark/S16",
+    "Benchmark/S17",
+    "Benchmark/S18",
+    "Benchmark/S19",
+    "Benchmark/S20",
+    "Benchmark/S21",
+    "Benchmark/S22",
+    "Benchmark/S23",
+    "Benchmark/S24",
+    "Benchmark/S25",
+    "Benchmark/S26",
+    "BETA2020/S21",
+    "BETA2020/S22",
+    "BETA2020/S23",
+    "BETA2020/S24",
+    "BETA2020/S25",
+    "BETA2020/S26",
+    "BETA2020/S27",
+    "BETA2020/S28",
+    "BETA2020/S29",
+    "BETA2020/S30"
+  ],
+  "scientific_plan_sha256": "5cdf1c01e36bd46661ad2b1e45cc082a57e4c306272f2d61a852209273497128",
+  "gate": {
+    "all10_complete": true,
+    "zero_all6windows_exact_to_original_parent_required": true,
+    "cal625_new_correct_strictly_greater_than_original_fixed_half_required": true,
+    "one_context_each_support_block": "four separate8support24query contexts;no aggregation of support labels",
+    "no_threshold_seed_alpha_model_or_subject_change_after_confirmation": true
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "new_steps": 4500,
+  "no_private_permutation_or_truth": true,
+  "new_context_scores_semantics": "full conditioned scores include halfNNhalfECCA and boundedlearnedresidual;never blendagain"
+}

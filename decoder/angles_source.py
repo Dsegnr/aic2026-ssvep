@@ -1,0 +1,4 @@
+"""Frozen posterior canonical-angle features."""
+
+def angles(raw):
+    n=raw.shape[-1];z=np.stack([sosfiltfilt(butter(4,[low,.36],fs=1,btype='bandpass',output='sos'),raw,axis=-1) for low in (.02,.04,.06,.08,.10)]);z-=z.mean(-1,keepdims=True);qx=np.linalg.qr(z.transpose(0,1,3,2),mode='reduced')[0];phase=2*np.pi*GRID[:,None,None]*np.arange(1,4)[None,:,None]*np.arange(n)[None,None,:]/1000;refs=np.stack([np.sin(phase),np.cos(phase)],axis=-2).reshape(8,6,n);refs-=refs.mean(-1,keepdims=True);qr=np.linalg.qr(refs.transpose(0,2,1),mode='reduced')[0];cross=np.einsum('bitc,ktd->bikcd',qx,qr,optimize=True);v=np.linalg.svd(cross,compute_uv=False)**2;assert v.shape==(5,len(raw),8,3);assert np.isfinite(v).all() and v.min()>=0 and v.max()<=1+1e-6 and (np.diff(v,axis=-1)<=1e-12).all();return v.transpose(1,2,0,3).reshape(len(raw),8,15).astype('float32')

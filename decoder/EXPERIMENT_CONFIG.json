@@ -1,0 +1,43 @@
+{
+  "status": "FROZEN_V62_OFFICIAL_ONCE",
+  "method": "CURRENT_L100",
+  "steps": 4500,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "model": {
+    "tokens": 27,
+    "input_features": 8,
+    "embedding": 16,
+    "heads": 2,
+    "feedforward": 32,
+    "depth": 1,
+    "dropout": 0.0,
+    "head_input": 62,
+    "width": 32,
+    "residual_scale": 0.125
+  },
+  "runtime_flags": {
+    "TF32": false,
+    "AMP": false,
+    "compile": false,
+    "fused": false,
+    "MHA_fastpath": false,
+    "flash_SDPA": false,
+    "memory_efficient_SDPA": false
+  },
+  "scorer_sha256": "1d5775e8c976eb93b2ff79c1acd28384da090652ee65e02f1d6961efc6f6fbd6",
+  "policy_sha256": "fb6ac74535eb136a2fd8ac7522868270401cca904a4bae0a83e0d82abfa2736b",
+  "batch": 576,
+  "source_public_archive": "template_public_confirm_v61_20261106/archive_attempt0/full.tar.gz",
+  "source_public_archive_sha256": "a54aefd577a32f38678dbd80b4b1ed5159cc0d5e2f836286e26789d374e057a2",
+  "official_reference": [
+    497,
+    576
+  ],
+  "training": false,
+  "optimizer": false,
+  "routing": "actual sample presence only"
+}
